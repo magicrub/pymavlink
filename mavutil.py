@@ -765,6 +765,12 @@ class mavfile(object):
                                    channel, pwm,
                                    0, 0, 0, 0, 0)
 
+    def set_message_interval(self, message_id, interval_ms):
+        '''set a message interval'''
+        self.mav.command_long_send(self.target_system, self.target_component,
+                                   mavlink.MAV_CMD_SET_MESSAGE_INTERVAL, 0,
+                                   message_id, interval_ms*1000, # Note: converting interval to microseconds
+                                   0, 0, 0, 0, 0)
 
     def set_relay(self, relay_pin=0, state=True):
         '''Set relay_pin to value of state'''
